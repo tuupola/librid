@@ -44,6 +44,7 @@ else()
     option(RID_BUILD_EXAMPLES "Build example programs" OFF)
     option(RID_BUILD_TESTS "Build unit tests" OFF)
     option(RID_DISABLE_JSON "Exclude JSON serialization" OFF)
+    option(RID_ENABLE_DRIP "Enable DRIP support via libdrip" OFF)
 
     set(RID_SRCS
         src/basic_id.c
@@ -68,6 +69,25 @@ else()
     target_compile_options(rid PRIVATE -Wall -Wextra -Wdouble-promotion)
     if(RID_DISABLE_JSON)
         target_compile_definitions(rid PUBLIC RID_DISABLE_JSON)
+    endif()
+
+    if(RID_ENABLE_DRIP)
+        find_package(libdrip CONFIG QUIET)
+        if(NOT libdrip_FOUND)
+            set(DRIP_LOCAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../libdrip")
+            if(EXISTS "${DRIP_LOCAL_DIR}/CMakeLists.txt")
+                message(STATUS "Using local libdrip from ${DRIP_LOCAL_DIR}")
+                set(CMAKE_SKIP_INSTALL_RULES TRUE)
+                add_subdirectory("${DRIP_LOCAL_DIR}" libdrip-build EXCLUDE_FROM_ALL)
+                unset(CMAKE_SKIP_INSTALL_RULES)
+            else()
+                message(FATAL_ERROR "RID_ENABLE_DRIP=ON but libdrip not found")
+            endif()
+        endif()
+
+        target_link_libraries(rid PRIVATE drip)
+        target_link_libraries(rid INTERFACE $<LINK_ONLY:drip>)
+        target_compile_definitions(rid PRIVATE RID_ENABLE_DRIP)
     endif()
 
     find_program(RID_SIZE_COMMAND size)

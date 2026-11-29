@@ -14,6 +14,7 @@ chronological order by release.
 - Functions to validate separate auth pages. ([#108](https://github.com/tuupola/librid/commit/c63580a))
 - Helper to determine if operator has valid coordinates. ([#113](https://github.com/tuupola/librid/commit/4d43ba1))
 - Helper for getting a message size without knowing the message type. ([#117](https://github.com/tuupola/librid/commit/xxxxxxx))
+- JSON functions can now optionally parse DRIP formats. Requires librid sources and compiling with `-DRID_ENABLE_DRIP=ON`. ([#119](https://github.com/tuupola/librid/commit/xxxxxxx))
 
 ### Changed
 
