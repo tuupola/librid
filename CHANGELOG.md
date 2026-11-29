@@ -13,16 +13,16 @@ chronological order by release.
 - Trailing garbage is zeroed after deleting a message from a message pack. ([#107](https://github.com/tuupola/librid/commit/d351574))
 - Functions to validate separate auth pages. ([#108](https://github.com/tuupola/librid/commit/c63580a))
 - Helper to determine if operator has valid coordinates. ([#113](https://github.com/tuupola/librid/commit/4d43ba1))
-- Helper for getting a message size without knowing the message type. ([#117](https://github.com/tuupola/librid/commit/xxxxxxx))
-- JSON functions can now optionally parse DRIP formats. Requires librid sources and compiling with `-DRID_ENABLE_DRIP=ON`. ([#119](https://github.com/tuupola/librid/commit/xxxxxxx))
+- Helper for getting a message size without knowing the message type. ([#117](https://github.com/tuupola/librid/commit/0914dab))
+- JSON functions can now optionally parse DRIP formats. Requires librid sources and compiling with `-DRID_ENABLE_DRIP=ON`. ([#119](https://github.com/tuupola/librid/commit/14cabeb))
 
 ### Changed
 
 - BLUETOOTH was shortened to BT in macros and enums. ([#103](https://github.com/tuupola/librid/commit/5245f0e))
 - Timestamp setters now reject offsets that would overflow unixtime. ([#114](https://github.com/tuupola/librid/commit/1245afc))
 - Auth validation now makes sure length and capacity agree with each other. ([#115](https://github.com/tuupola/librid/commit/16d8863))
-- Language standard was bumped from C99 to C11. ([#120](https://github.com/tuupola/librid/commit/xxxxxxx))
-- JSON functions now return `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled. ([#121](https://github.com/tuupola/librid/commit/xxxxxxx))
+- Language standard was bumped from C99 to C11. ([#120](https://github.com/tuupola/librid/commit/7900e42))
+- JSON functions now return `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled. ([#121](https://github.com/tuupola/librid/commit/223092c))
 
 ### Fixed
 
