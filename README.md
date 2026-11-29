@@ -92,6 +92,8 @@ $ make
 $ ctest --verbose
 ```
 
+JSON serialization is enabled by default. Disable it with `-DRID_ENABLE_JSON=OFF`.
+
 Optional DRIP support for JSON uses libdrip and is disabled by default. Enable
 it with `-DRID_ENABLE_DRIP=ON`.
 

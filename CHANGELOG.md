@@ -23,6 +23,7 @@ chronological order by release.
 - Auth validation now makes sure length and capacity agree with each other. ([#115](https://github.com/tuupola/librid/commit/16d8863))
 - Language standard was bumped from C99 to C11. ([#120](https://github.com/tuupola/librid/commit/7900e42))
 - JSON functions now return `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled. ([#121](https://github.com/tuupola/librid/commit/223092c))
+- JSON support is now disabled with `-DRID_ENABLE_JSON=OFF`. ([#122](https://github.com/tuupola/librid/commit/xxxxxxx))
 
 ### Fixed
 

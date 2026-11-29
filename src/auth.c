@@ -40,7 +40,7 @@ SPDX-License-Identifier: MIT
 #include "rid/message.h"
 #include "rid/message_pack.h"
 
-#ifndef RID_DISABLE_JSON
+#ifdef RID_ENABLE_JSON
 #include "json.h"
 #endif
 
@@ -399,7 +399,7 @@ int rid_auth_sign(
     return rid_auth_set_signature(auth, signature, signature_length);
 }
 
-#ifdef RID_DISABLE_JSON
+#ifndef RID_ENABLE_JSON
 int rid_auth_to_json(const rid_auth_t *auth, char *buffer, size_t buffer_size, size_t *needed_size) {
     (void)auth;
     (void)buffer;
@@ -483,4 +483,4 @@ int rid_auth_to_json(const rid_auth_t *auth, char *buffer, size_t buffer_size, s
 
     return RID_SUCCESS;
 }
-#endif /* RID_DISABLE_JSON */
+#endif /* RID_ENABLE_JSON */
