@@ -16,7 +16,7 @@ to these, there are known live implementations done with both
 [Espressif ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/) and
 [Nordic nRF Connect SDK (NCS)](https://www.nordicsemi.com/Products/Development-software/nRF-Connect-SDK).
 
-For example implementation see [nRF RID scanner](https://github.com/tuupola/nrf_rid_scanner).
+For example implementations see [nRF RID scanner](https://github.com/tuupola/nrf_rid_scanner) and [nRF RID broadcast](https://github.com/tuupola/nrf_rid_broadcast).
 There is also a sister library for handling [Drone Remote Identification Protocol (DRIP)](https://datatracker.ietf.org/group/drip/documents/) auth messages called [libdrip](https://github.com/tuupola/libdrip).
 
 ## Important
