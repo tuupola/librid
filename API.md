@@ -3428,6 +3428,19 @@ const char * rid_error_to_string (
 ```
 
 
+````cpp
+rid_operator_id_t operator_id;
+int rc;
+
+rid_operator_id_init(&operator_id);
+rc = rid_message_validate(&operator_id);
+printf("%s\n", rid_error_to_string(rc));
+````
+
+
+
+
+
 **Parameters:**
 
 
@@ -3447,6 +3460,19 @@ rid_protocol_version_t rid_message_get_protocol_version (
 ```
 
 
+````cpp
+rid_location_t location;
+rid_protocol_version_t version;
+
+rid_location_init(&location);
+version = rid_message_get_protocol_version(&location);
+printf("%d\n", version);
+````
+
+
+
+
+
 **Parameters:**
 
 
@@ -3464,6 +3490,19 @@ rid_message_type_t rid_message_get_type (
     const void *message
 ) 
 ```
+
+
+````cpp
+rid_basic_id_t basic_id;
+rid_message_type_t type;
+
+rid_basic_id_init(&basic_id);
+type = rid_message_get_type(&basic_id);
+printf("%d\n", type);
+````
+
+
+
 
 
 **Parameters:**
@@ -3486,6 +3525,21 @@ size_t rid_message_size (
 
 
 Returns the packed size for RID\_MESSAGE\_TYPE\_MESSAGE\_PACK or RID\_MESSAGE\_SIZE for all other message types.
+
+
+````cpp
+rid_message_pack_t pack;
+rid_basic_id_t basic_id;
+size_t size;
+
+rid_message_pack_init(&pack);
+rid_basic_id_init(&basic_id);
+rid_message_pack_add_message(&pack, &basic_id);
+size = rid_message_size(&pack);
+printf("%zu\n", size);
+````
+
+
 
 
 
@@ -3512,6 +3566,22 @@ int rid_message_to_json (
 
 
 Determines the message type and calls the appropriate type-specific JSON function.
+
+
+````cpp
+rid_location_t location;
+char json[4096];
+int rc;
+
+rid_location_init(&location);
+rc = rid_message_to_json(&location, json, sizeof(json), NULL);
+
+if (rc == RID_SUCCESS) {
+    printf("%s\n", json);
+}
+````
+
+
 
 
 
@@ -3541,6 +3611,19 @@ const char * rid_message_type_to_string (
 ```
 
 
+````cpp
+rid_self_id_t self_id;
+rid_message_type_t type;
+
+rid_self_id_init(&self_id);
+type = rid_message_get_type(&self_id);
+printf("%s\n", rid_message_type_to_string(type));
+````
+
+
+
+
+
 **Parameters:**
 
 
@@ -3561,6 +3644,18 @@ int rid_message_validate (
 
 
 Dispatches to the appropriate type-specific validation function based on the message type field.
+
+
+````cpp
+rid_basic_id_t basic_id;
+int rc;
+
+rid_basic_id_init(&basic_id);
+rc = rid_message_validate(&basic_id);
+printf("%s\n", rid_error_to_string(rc));
+````
+
+
 
 
 
@@ -3585,6 +3680,19 @@ const char * rid_protocol_version_to_string (
     rid_protocol_version_t version
 ) 
 ```
+
+
+````cpp
+rid_system_t system;
+rid_protocol_version_t version;
+
+rid_system_init(&system);
+version = rid_message_get_protocol_version(&system);
+printf("%s\n", rid_protocol_version_to_string(version));
+````
+
+
+
 
 
 **Parameters:**

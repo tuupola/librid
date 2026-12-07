@@ -113,6 +113,15 @@ typedef enum rid_protocol_version {
 /**
  * @brief Get the message type from a generic message structure.
  *
+ * @code
+ * rid_basic_id_t basic_id;
+ * rid_message_type_t type;
+ *
+ * rid_basic_id_init(&basic_id);
+ * type = rid_message_get_type(&basic_id);
+ * printf("%d\n", type);
+ * @endcode
+ *
  * @param message Pointer to the message structure.
  *
  * @return The message type or RID_MESSAGE_TYPE_BASIC_ID if message is NULL.
@@ -121,6 +130,15 @@ rid_message_type_t rid_message_get_type(const void *message);
 
 /**
  * @brief Get the protocol version from a generic message structure.
+ *
+ * @code
+ * rid_location_t location;
+ * rid_protocol_version_t version;
+ *
+ * rid_location_init(&location);
+ * version = rid_message_get_protocol_version(&location);
+ * printf("%d\n", version);
+ * @endcode
  *
  * @param message Pointer to the message structure.
  *
@@ -134,6 +152,18 @@ rid_protocol_version_t rid_message_get_protocol_version(const void *message);
  * Returns the packed size for RID_MESSAGE_TYPE_MESSAGE_PACK or
  * RID_MESSAGE_SIZE for all other message types.
  *
+ * @code
+ * rid_message_pack_t pack;
+ * rid_basic_id_t basic_id;
+ * size_t size;
+ *
+ * rid_message_pack_init(&pack);
+ * rid_basic_id_init(&basic_id);
+ * rid_message_pack_add_message(&pack, &basic_id);
+ * size = rid_message_size(&pack);
+ * printf("%zu\n", size);
+ * @endcode
+ *
  * @param message Pointer to the message structure.
  *
  * @return The size in bytes or 0 if message is NULL.
@@ -142,6 +172,15 @@ size_t rid_message_size(const void *message);
 
 /**
  * @brief Convert message type to string representation.
+ *
+ * @code
+ * rid_self_id_t self_id;
+ * rid_message_type_t type;
+ *
+ * rid_self_id_init(&self_id);
+ * type = rid_message_get_type(&self_id);
+ * printf("%s\n", rid_message_type_to_string(type));
+ * @endcode
  *
  * @param type The message type to convert.
  *
@@ -153,6 +192,15 @@ const char *rid_message_type_to_string(rid_message_type_t type);
 /**
  * @brief Convert protocol version to string representation.
  *
+ * @code
+ * rid_system_t system;
+ * rid_protocol_version_t version;
+ *
+ * rid_system_init(&system);
+ * version = rid_message_get_protocol_version(&system);
+ * printf("%s\n", rid_protocol_version_to_string(version));
+ * @endcode
+ *
  * @param version The protocol version to convert.
  *
  * @return String representation of the protocol version.
@@ -162,6 +210,15 @@ const char *rid_protocol_version_to_string(rid_protocol_version_t version);
 
 /**
  * @brief Convert error code to string representation.
+ *
+ * @code
+ * rid_operator_id_t operator_id;
+ * int rc;
+ *
+ * rid_operator_id_init(&operator_id);
+ * rc = rid_message_validate(&operator_id);
+ * printf("%s\n", rid_error_to_string(rc));
+ * @endcode
  *
  * @param error The error code to convert.
  *
@@ -175,6 +232,15 @@ const char *rid_error_to_string(rid_error_t error);
  *
  * Dispatches to the appropriate type-specific validation function
  * based on the message type field.
+ *
+ * @code
+ * rid_basic_id_t basic_id;
+ * int rc;
+ *
+ * rid_basic_id_init(&basic_id);
+ * rc = rid_message_validate(&basic_id);
+ * printf("%s\n", rid_error_to_string(rc));
+ * @endcode
  *
  * @param message Pointer to the message structure to validate.
  *
@@ -190,6 +256,19 @@ int rid_message_validate(const void *message);
  *
  * Determines the message type and calls the appropriate type-specific
  * JSON function.
+ *
+ * @code
+ * rid_location_t location;
+ * char json[4096];
+ * int rc;
+ *
+ * rid_location_init(&location);
+ * rc = rid_message_to_json(&location, json, sizeof(json), NULL);
+ *
+ * if (rc == RID_SUCCESS) {
+ *     printf("%s\n", json);
+ * }
+ * @endcode
  *
  * @param message Pointer to any Remote ID message structure.
  * @param buffer Buffer to store the JSON string or NULL.
