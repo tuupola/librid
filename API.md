@@ -516,7 +516,6 @@ int rid_auth_to_json (
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `auth` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_auth_validate`
 
 _Validate an Auth container structure._
@@ -1098,7 +1097,6 @@ Handles both page 0 ([**rid\_auth\_page\_0\_t**](#struct-rid_auth_page_0_t)) and
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `message` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_auth_page_validate`
 
 _Validate a single Authentication page message._
@@ -1691,8 +1689,7 @@ int rid_basic_id_to_json (
 
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if message is NULL or if both buffer and needed\_size are NULL. 
-* `RID_ERROR_BUFFER_TOO_SMALL` if buffer is too small. 
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
+* `RID_ERROR_BUFFER_TOO_SMALL` if buffer is too small.
 ### function `rid_basic_id_type_to_string`
 
 _Convert ID type to string representation._
@@ -3059,7 +3056,6 @@ int rid_location_to_json (
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `location` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_location_validate`
 
 _Validate a Location message structure._
@@ -3600,7 +3596,6 @@ if (rc == RID_SUCCESS) {
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `message` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_message_type_to_string`
 
 _Convert message type to string representation._
@@ -4213,7 +4208,6 @@ int rid_message_pack_to_json (
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `pack` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_message_pack_validate`
 
 _Validate a Message Pack structure._
@@ -4511,7 +4505,6 @@ int rid_operator_id_to_json (
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `message` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_operator_id_type_to_string`
 
 _Convert operator ID type to string representation._
@@ -4835,7 +4828,6 @@ int rid_self_id_to_json (
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `message` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_self_id_validate`
 
 _Validate a Self ID message structure._
@@ -5766,7 +5758,6 @@ int rid_system_to_json (
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if `system` is NULL or if both`buffer` and`needed_size` are NULL.
 * `RID_ERROR_BUFFER_TOO_SMALL` if `buffer` is too small.
-* `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled.
 ### function `rid_system_validate`
 
 _Validate a System message structure._
