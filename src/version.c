@@ -32,6 +32,12 @@ SPDX-License-Identifier: MIT
 
 #include "rid/version.h"
 
+#ifdef RID_VERSION_COMMIT
+#define RID_VERSION_WITH_META RID_VERSION_STRING "+" RID_VERSION_COMMIT
+#else
+#define RID_VERSION_WITH_META RID_VERSION_STRING
+#endif
+
 const char *rid_version_to_string(void) {
-    return RID_VERSION_STRING;
+    return RID_VERSION_WITH_META;
 }

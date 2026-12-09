@@ -1,3 +1,5 @@
+include(${CMAKE_CURRENT_LIST_DIR}/cmake/rid_add_version_commit.cmake)
+
 if(ESP_PLATFORM)
     set(RID_SRCS
         "src/basic_id.c"
@@ -17,8 +19,9 @@ if(ESP_PLATFORM)
         SRCS ${RID_SRCS}
         INCLUDE_DIRS "include"
     )
+    rid_add_version_commit(${COMPONENT_LIB})
 else()
-    cmake_minimum_required(VERSION 3.10)
+    cmake_minimum_required(VERSION 3.17)
     project(librid LANGUAGES C)
 
     set(CMAKE_C_STANDARD 11)
@@ -56,10 +59,12 @@ else()
     )
 
     add_library(rid ${RID_SRCS})
+    rid_add_version_commit(rid)
 
     target_include_directories(rid PUBLIC include)
     target_compile_options(rid PRIVATE -Wall -Wextra -Wdouble-promotion)
 
+    # Compile in libdrip when requested.
     if(RID_ENABLE_DRIP)
         find_package(libdrip CONFIG QUIET)
         if(NOT libdrip_FOUND)
