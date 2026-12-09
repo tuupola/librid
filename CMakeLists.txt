@@ -107,11 +107,14 @@ else()
     install(DIRECTORY include/rid DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
     if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+        configure_file(
+            cmake/cmake_uninstall.cmake.in
+            ${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake
+            @ONLY
+        )
         add_custom_target(uninstall
-            COMMAND echo "Removing ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}/rid"
-            COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}/rid
-            COMMAND echo "Removing ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/librid*"
-            COMMAND rm -f ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/librid*
+            COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake
+            COMMENT "Uninstall files listed in install_manifest.txt"
         )
     endif()
 

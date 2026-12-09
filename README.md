@@ -97,16 +97,18 @@ it with `-DRID_ENABLE_DRIP=ON`.
 
 ## Install
 
-Build and install a shared library.
+Build and install a shared library. Records installed files to `install_manifest.txt`.
 
 ```
 $ mkdir build && cd build
-$ cmake -DCMAKE_INSTALL_PREFIX=/opt/librid -DBUILD_SHARED_LIBS=ON ..
+$ cmake -DBUILD_SHARED_LIBS=ON ..
 $ make
 $ sudo make install
 ```
 
 # Uninstall
+
+Removes the files recorded in `install_manifest.txt`.
 
 ```
 $ cd build

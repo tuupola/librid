@@ -1,5 +1,6 @@
 .cache/
 build/
+cmake/
 docs/*
 !docs/robots.txt
 specs/
