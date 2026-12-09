@@ -45,9 +45,9 @@ extern "C" {
 #endif /* __cplusplus */
 
 #define RID_VERSION_MAJOR 0
-#define RID_VERSION_MINOR 7
+#define RID_VERSION_MINOR 8
 #define RID_VERSION_PATCH 0
-#define RID_VERSION_STRING "0.7.0"
+#define RID_VERSION_STRING "0.8.0-dev"
 
 /**
  * @brief Get the library version as a string.
