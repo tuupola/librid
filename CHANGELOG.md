@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file, in reverse
 chronological order by release.
 
-## [0.7.0-dev](https://github.com/tuupola/librid/compare/0.5.0...0.6.0) - unreleased
+## [0.7.0-dev](https://github.com/tuupola/librid/compare/0.6.0...master) - unreleased
 
 ### Added
 
@@ -32,7 +32,7 @@ chronological order by release.
 
 ### Removed
 
-- The compile time swith to disable JSON. ([#123](https://github.com/tuupola/librid/commit/xxxxxxx))
+- The compile time switch to disable JSON. ([#123](https://github.com/tuupola/librid/commit/8f41620))
 
 ## [0.6.0](https://github.com/tuupola/librid/compare/0.5.0...0.6.0) - 2026-11-17
 
