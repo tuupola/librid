@@ -117,7 +117,7 @@ is rendered as a hex string.
 - CMake name collisions when using `FetchContent`. ([#33](https://github.com/tuupola/librid/commit/4b82155))
 - JSON output when Message Pack contains only Auth messages. ([#34](https://github.com/tuupola/librid/commit/7390392))
 
-## [0.3.0](https://github.com/tuupola/librid/compare/0.2.0...0.3.0) - 2024-04-20
+## [0.3.0](https://github.com/tuupola/librid/compare/0.2.0...0.3.0) - 2026-04-20
 
 ### Added
 
