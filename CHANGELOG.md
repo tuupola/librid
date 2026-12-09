@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file, in reverse
 chronological order by release.
 
-## [0.7.0-dev](https://github.com/tuupola/librid/compare/0.6.0...master) - unreleased
+## [0.7.0](https://github.com/tuupola/librid/compare/0.6.0...0.7.0) - 2026-12-09
 
 ### Added
 
