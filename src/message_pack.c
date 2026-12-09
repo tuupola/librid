@@ -38,9 +38,7 @@ SPDX-License-Identifier: MIT
 #include "rid/message.h"
 #include "rid/message_pack.h"
 
-#ifdef RID_ENABLE_JSON
 #include "json.h"
-#endif
 
 int rid_message_pack_init(rid_message_pack_t *pack) {
     if (pack == NULL) {
@@ -337,16 +335,6 @@ int rid_message_pack_sort(rid_message_pack_t *pack) {
     return RID_SUCCESS;
 }
 
-#ifndef RID_ENABLE_JSON
-int rid_message_pack_to_json(const rid_message_pack_t *pack, char *buffer, size_t buffer_size, size_t *needed_size) {
-    (void)pack;
-    (void)buffer;
-    (void)buffer_size;
-    (void)needed_size;
-
-    return RID_ERROR_NOT_IMPLEMENTED;
-}
-#else
 int rid_message_pack_to_json(const rid_message_pack_t *pack, char *buffer, size_t buffer_size, size_t *needed_size) {
     rid_json_t json;
     rid_auth_t auth;
@@ -420,4 +408,3 @@ int rid_message_pack_to_json(const rid_message_pack_t *pack, char *buffer, size_
 
     return RID_SUCCESS;
 }
-#endif /* RID_ENABLE_JSON */

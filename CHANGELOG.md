@@ -22,8 +22,6 @@ chronological order by release.
 - Timestamp setters now reject offsets that would overflow unixtime. ([#114](https://github.com/tuupola/librid/commit/1245afc))
 - Auth validation now makes sure length and capacity agree with each other. ([#115](https://github.com/tuupola/librid/commit/16d8863))
 - Language standard was bumped from C99 to C11. ([#120](https://github.com/tuupola/librid/commit/7900e42))
-- JSON functions now return `RID_ERROR_NOT_IMPLEMENTED` if JSON support is disabled. ([#121](https://github.com/tuupola/librid/commit/223092c))
-- JSON support is now disabled with `-DRID_ENABLE_JSON=OFF`. ([#122](https://github.com/tuupola/librid/commit/xxxxxxx))
 
 ### Fixed
 
@@ -31,6 +29,10 @@ chronological order by release.
 - Auth now uses page number ordering when constructin the struct. Fixes the case when received auth pages were in random order. ([#110](https://github.com/tuupola/librid/commit/a48dda9))
 - Auth validation now validates also all pages and their page number. ([#111](https://github.com/tuupola/librid/commit/178eb07))
 - Message Pack JSON output now preserves the message order. ([#112](https://github.com/tuupola/librid/commit/e750b2f))
+
+### Removed
+
+- The compile time swith to disable JSON. ([#123](https://github.com/tuupola/librid/commit/xxxxxxx))
 
 ## [0.6.0](https://github.com/tuupola/librid/compare/0.5.0...0.6.0) - 2026-11-17
 

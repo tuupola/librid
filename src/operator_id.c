@@ -37,9 +37,7 @@ SPDX-License-Identifier: MIT
 #include "rid/message.h"
 #include "rid/operator_id.h"
 
-#ifdef RID_ENABLE_JSON
 #include "json.h"
-#endif
 
 int rid_operator_id_init(rid_operator_id_t *message) {
     if (message == NULL) {
@@ -150,16 +148,6 @@ const char *rid_operator_id_type_to_string(rid_operator_id_type_t type) {
     }
 }
 
-#ifndef RID_ENABLE_JSON
-int rid_operator_id_to_json(const rid_operator_id_t *message, char *buffer, size_t buffer_size, size_t *needed_size) {
-    (void)message;
-    (void)buffer;
-    (void)buffer_size;
-    (void)needed_size;
-
-    return RID_ERROR_NOT_IMPLEMENTED;
-}
-#else
 int rid_operator_id_to_json(const rid_operator_id_t *message, char *buffer, size_t buffer_size, size_t *needed_size) {
     rid_json_t json;
     char operator_id[RID_OPERATOR_ID_SIZE + 1];
@@ -195,4 +183,3 @@ int rid_operator_id_to_json(const rid_operator_id_t *message, char *buffer, size
 
     return RID_SUCCESS;
 }
-#endif /* RID_ENABLE_JSON */

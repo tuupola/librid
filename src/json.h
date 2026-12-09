@@ -33,8 +33,6 @@
 #ifndef RID_JSON_H
 #define RID_JSON_H
 
-#ifdef RID_ENABLE_JSON
-
 #include <stddef.h>
 #include <stdint.h>
 
@@ -56,7 +54,5 @@ void rid_json_hex(rid_json_t *json, const uint8_t *data, size_t data_size);
 void rid_json_uuid(rid_json_t *json, const uint8_t *uuid);
 void rid_json_null(rid_json_t *json);
 void rid_json_raw(rid_json_t *json, const char *token, size_t token_length);
-
-#endif /* RID_ENABLE_JSON */
 
 #endif /* RID_JSON_H */

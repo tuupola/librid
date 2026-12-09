@@ -32,16 +32,13 @@ SPDX-License-Identifier: MIT
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "rid/location.h"
 #include "rid/message.h"
 
-#ifdef RID_ENABLE_JSON
-#include <stdio.h>
-
 #include "json.h"
-#endif
 
 int rid_location_init(rid_location_t *location) {
     if (location == NULL) {
@@ -772,16 +769,6 @@ const char *rid_timestamp_accuracy_to_string(rid_timestamp_accuracy_t accuracy) 
     }
 }
 
-#ifndef RID_ENABLE_JSON
-int rid_location_to_json(const rid_location_t *location, char *buffer, size_t buffer_size, size_t *needed_size) {
-    (void)location;
-    (void)buffer;
-    (void)buffer_size;
-    (void)needed_size;
-
-    return RID_ERROR_NOT_IMPLEMENTED;
-}
-#else
 int rid_location_to_json(const rid_location_t *location, char *buffer, size_t buffer_size, size_t *needed_size) {
     rid_json_t json;
     char token[32];
@@ -912,4 +899,3 @@ int rid_location_to_json(const rid_location_t *location, char *buffer, size_t bu
 
     return RID_SUCCESS;
 }
-#endif /* RID_ENABLE_JSON */

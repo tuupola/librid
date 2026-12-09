@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Wdouble-promotion -std=c11 -I../../include -DRID_ENABLE_JSON
+CFLAGS = -Wall -Wextra -Wdouble-promotion -std=c11 -I../../include
 LDFLAGS =
 
 SRC_DIR = ../../src

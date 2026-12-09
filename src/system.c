@@ -32,16 +32,13 @@ SPDX-License-Identifier: MIT
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "rid/message.h"
 #include "rid/system.h"
 
-#ifdef RID_ENABLE_JSON
-#include <stdio.h>
-
 #include "json.h"
-#endif
 
 int rid_system_init(rid_system_t *system) {
     if (system == NULL) {
@@ -479,16 +476,6 @@ const char *rid_ua_classification_class_to_string(rid_ua_classification_class_t 
     }
 }
 
-#ifndef RID_ENABLE_JSON
-int rid_system_to_json(const rid_system_t *system, char *buffer, size_t buffer_size, size_t *needed_size) {
-    (void)system;
-    (void)buffer;
-    (void)buffer_size;
-    (void)needed_size;
-
-    return RID_ERROR_NOT_IMPLEMENTED;
-}
-#else
 int rid_system_to_json(const rid_system_t *system, char *buffer, size_t buffer_size, size_t *needed_size) {
     rid_json_t json;
     char token[32];
@@ -584,4 +571,3 @@ int rid_system_to_json(const rid_system_t *system, char *buffer, size_t buffer_s
 
     return RID_SUCCESS;
 }
-#endif /* RID_ENABLE_JSON */
