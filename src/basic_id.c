@@ -39,6 +39,8 @@ SPDX-License-Identifier: MIT
 
 #include "json.h"
 
+_Static_assert(sizeof(rid_basic_id_t) == RID_MESSAGE_SIZE, "basic id wire size");
+
 int rid_basic_id_init(rid_basic_id_t *message) {
     if (message == NULL) {
         return RID_ERROR_NULL_POINTER;
@@ -255,6 +257,24 @@ const char *rid_ua_type_to_string(rid_ua_type_t type) {
         default:
             return "UNKNOWN";
     }
+}
+
+int rid_basic_id_encode(
+    const rid_basic_id_t *message, uint8_t *buffer, size_t buffer_size,
+    size_t *encoded_length
+) {
+    if (message == NULL || buffer == NULL || encoded_length == NULL) {
+        return RID_ERROR_NULL_POINTER;
+    }
+
+    if (buffer_size < RID_MESSAGE_SIZE) {
+        return RID_ERROR_BUFFER_TOO_SMALL;
+    }
+
+    memcpy(buffer, message, RID_MESSAGE_SIZE);
+    *encoded_length = RID_MESSAGE_SIZE;
+
+    return RID_SUCCESS;
 }
 
 int rid_basic_id_to_json(const rid_basic_id_t *message, char *buffer, size_t buffer_size, size_t *needed_size) {

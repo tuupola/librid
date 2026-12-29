@@ -227,6 +227,26 @@ const char *rid_basic_id_type_to_string(rid_basic_id_type_t type);
 const char *rid_ua_type_to_string(rid_ua_type_t type);
 
 /**
+ * @brief Encode a Basic ID message to its wire format.
+ *
+ * Writes the packed message to buffer and sets `encoded_length`.
+ * Does not validate the message.
+ *
+ * @param message Pointer to the Basic ID message to encode.
+ * @param buffer Output buffer for the wire format bytes.
+ * @param buffer_size Size of buffer in bytes.
+ * @param encoded_length Receives the number of bytes written.
+ *
+ * @retval RID_SUCCESS on success.
+ * @retval RID_ERROR_NULL_POINTER if message buffer or encoded_length is NULL.
+ * @retval RID_ERROR_BUFFER_TOO_SMALL if buffer_size is less than RID_MESSAGE_SIZE.
+ */
+int rid_basic_id_encode(
+    const rid_basic_id_t *message, uint8_t *buffer, size_t buffer_size,
+    size_t *encoded_length
+);
+
+/**
  * @brief Format a Basic ID message as a JSON string.
  *
  * @param message Pointer to the Basic ID message structure.
