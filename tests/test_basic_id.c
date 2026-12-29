@@ -274,19 +274,6 @@ TEST test_get_uas_id_buffer_too_small(void) {
     PASS();
 }
 
-TEST test_decode_basic_id_buffer(void) {
-    rid_basic_id_t *message = (rid_basic_id_t *)buffer;
-
-    ASSERT_EQ(RID_UA_TYPE_NONE, rid_basic_id_get_ua_type(message));
-    ASSERT_EQ(RID_ID_TYPE_SERIAL_NUMBER, rid_basic_id_get_type(message));
-
-    char uas_id[RID_UAS_ID_SIZE + 1];
-    int status = rid_basic_id_get_uas_id(message, uas_id, sizeof(uas_id));
-    ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_STR_EQ("2596A403716430B", uas_id);
-    PASS();
-}
-
 TEST test_basic_id_type_to_string(void) {
     ASSERT_STR_EQ("RID_ID_TYPE_NONE", rid_basic_id_type_to_string(RID_ID_TYPE_NONE));
     ASSERT_STR_EQ("RID_ID_TYPE_SERIAL_NUMBER", rid_basic_id_type_to_string(RID_ID_TYPE_SERIAL_NUMBER));
@@ -607,6 +594,128 @@ TEST test_basic_id_validate_utm_uuid_invalid_padding(void) {
     PASS();
 }
 
+TEST test_basic_id_encode_null_pointer(void) {
+    rid_basic_id_t message;
+    uint8_t encoded[RID_MESSAGE_SIZE];
+    size_t encoded_length = 0;
+
+    rid_basic_id_init(&message);
+
+    ASSERT_EQ(
+        RID_ERROR_NULL_POINTER,
+        rid_basic_id_encode(NULL, encoded, sizeof(encoded), &encoded_length)
+    );
+    ASSERT_EQ(
+        RID_ERROR_NULL_POINTER,
+        rid_basic_id_encode(&message, NULL, sizeof(encoded), &encoded_length)
+    );
+    ASSERT_EQ(
+        RID_ERROR_NULL_POINTER,
+        rid_basic_id_encode(&message, encoded, sizeof(encoded), NULL)
+    );
+
+    PASS();
+}
+
+TEST test_basic_id_encode_buffer_too_small(void) {
+    rid_basic_id_t message;
+    uint8_t encoded[RID_MESSAGE_SIZE - 1];
+    size_t encoded_length = 99;
+
+    rid_basic_id_init(&message);
+
+    ASSERT_EQ(
+        RID_ERROR_BUFFER_TOO_SMALL,
+        rid_basic_id_encode(&message, encoded, sizeof(encoded), &encoded_length)
+    );
+    ASSERT_EQ(99, encoded_length);
+
+    PASS();
+}
+
+TEST test_basic_id_decode_null_pointer(void) {
+    rid_basic_id_t message;
+    uint8_t encoded[RID_MESSAGE_SIZE] = {0};
+
+    ASSERT_EQ(
+        RID_ERROR_NULL_POINTER,
+        rid_basic_id_decode(NULL, sizeof(encoded), &message)
+    );
+    ASSERT_EQ(
+        RID_ERROR_NULL_POINTER,
+        rid_basic_id_decode(encoded, sizeof(encoded), NULL)
+    );
+
+    PASS();
+}
+
+TEST test_basic_id_decode_buffer_too_small(void) {
+    rid_basic_id_t message;
+    uint8_t encoded[RID_MESSAGE_SIZE - 1] = {0};
+
+    ASSERT_EQ(
+        RID_ERROR_BUFFER_TOO_SMALL,
+        rid_basic_id_decode(encoded, sizeof(encoded), &message)
+    );
+
+    PASS();
+}
+
+TEST test_basic_id_decode_unknown_message_type(void) {
+    rid_basic_id_t message;
+    uint8_t encoded[RID_MESSAGE_SIZE];
+
+    memset(encoded, 0, sizeof(encoded));
+    encoded[0] = (uint8_t)((RID_MESSAGE_TYPE_LOCATION << 4) | RID_PROTOCOL_VERSION_2);
+
+    ASSERT_EQ(
+        RID_ERROR_UNKNOWN_MESSAGE_TYPE,
+        rid_basic_id_decode(encoded, sizeof(encoded), &message)
+    );
+
+    PASS();
+}
+
+TEST test_basic_id_decode_buffer(void) {
+    rid_basic_id_t message;
+    char uas_id[RID_UAS_ID_SIZE + 1];
+
+    ASSERT_EQ(RID_SUCCESS, rid_basic_id_decode(buffer, sizeof(buffer), &message));
+    ASSERT_EQ(RID_PROTOCOL_VERSION_2, message.protocol_version);
+    ASSERT_EQ(RID_MESSAGE_TYPE_BASIC_ID, message.message_type);
+    ASSERT_EQ(RID_UA_TYPE_NONE, rid_basic_id_get_ua_type(&message));
+    ASSERT_EQ(RID_ID_TYPE_SERIAL_NUMBER, rid_basic_id_get_type(&message));
+    ASSERT_EQ(RID_SUCCESS, rid_basic_id_get_uas_id(&message, uas_id, sizeof(uas_id)));
+    ASSERT_STR_EQ("2596A403716430B", uas_id);
+
+    PASS();
+}
+
+TEST test_basic_id_encode_decode_roundtrip(void) {
+    rid_basic_id_t message;
+    rid_basic_id_t decoded;
+    uint8_t encoded[RID_MESSAGE_SIZE + 1];
+    size_t encoded_length = 0;
+
+    rid_basic_id_init(&message);
+    rid_basic_id_set_type(&message, RID_ID_TYPE_SERIAL_NUMBER);
+    rid_basic_id_set_ua_type(&message, RID_UA_TYPE_HELICOPTER_OR_MULTIROTOR);
+    rid_basic_id_set_uas_id(&message, "Welcome to Costco", strlen("Welcome to Costco"));
+
+    memset(encoded, 0xA5, sizeof(encoded));
+
+    ASSERT_EQ(
+        RID_SUCCESS,
+        rid_basic_id_encode(&message, encoded, sizeof(encoded), &encoded_length)
+    );
+    ASSERT_EQ(RID_MESSAGE_SIZE, encoded_length);
+    ASSERT_EQ(0xA5, encoded[RID_MESSAGE_SIZE]);
+    ASSERT_EQ(RID_SUCCESS, rid_basic_id_decode(encoded, encoded_length, &decoded));
+    ASSERT_MEM_EQ(&message, &decoded, sizeof(message));
+
+    PASS();
+}
+
 TEST test_basic_id_to_json(void) {
     rid_basic_id_t message;
     char buffer[256];
@@ -728,8 +837,6 @@ SUITE(basic_id_suite) {
     RUN_TEST(test_get_uas_id_null_pointer_buffer);
     RUN_TEST(test_get_uas_id_buffer_too_small);
 
-    RUN_TEST(test_decode_basic_id_buffer);
-
     RUN_TEST(test_basic_id_type_to_string);
     RUN_TEST(test_ua_type_to_string);
 
@@ -749,6 +856,14 @@ SUITE(basic_id_suite) {
     RUN_TEST(test_basic_id_validate_utm_uuid_invalid_version_6);
     RUN_TEST(test_basic_id_validate_utm_uuid_invalid_variant);
     RUN_TEST(test_basic_id_validate_utm_uuid_invalid_padding);
+
+    RUN_TEST(test_basic_id_encode_null_pointer);
+    RUN_TEST(test_basic_id_encode_buffer_too_small);
+    RUN_TEST(test_basic_id_decode_null_pointer);
+    RUN_TEST(test_basic_id_decode_buffer_too_small);
+    RUN_TEST(test_basic_id_decode_unknown_message_type);
+    RUN_TEST(test_basic_id_decode_buffer);
+    RUN_TEST(test_basic_id_encode_decode_roundtrip);
 
     RUN_TEST(test_basic_id_to_json);
     RUN_TEST(test_basic_id_to_json_null);
