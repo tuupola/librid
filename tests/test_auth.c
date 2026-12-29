@@ -15,7 +15,7 @@ TEST test_auth_init(void) {
 
     status = rid_auth_init(&auth);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
     ASSERT_EQ(RID_PROTOCOL_VERSION_2, auth.page_0.protocol_version);
     ASSERT_EQ(RID_MESSAGE_TYPE_AUTH, auth.page_0.message_type);
     ASSERT_EQ(0, auth.page_0.page_number);
@@ -211,13 +211,13 @@ TEST test_auth_validate_page_x_message_type(void) {
     PASS();
 }
 
-TEST test_auth_get_page_count(void) {
+TEST test_auth_page_count(void) {
     rid_auth_t auth;
 
-    ASSERT_EQ(0, rid_auth_get_page_count(NULL));
+    ASSERT_EQ(0, rid_auth_page_count(NULL));
 
     rid_auth_init(&auth);
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
 
     PASS();
 }
@@ -360,7 +360,7 @@ TEST test_auth_set_and_get_signature_short(void) {
     int status = rid_auth_set_signature(&auth, signature, 10);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(10, rid_auth_get_length(&auth));
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 10);
     ASSERT_EQ(RID_SUCCESS, status);
@@ -383,7 +383,7 @@ TEST test_auth_set_and_get_signature_full_page_0(void) {
     int status = rid_auth_set_signature(&auth, signature, 17);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(17, rid_auth_get_length(&auth));
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 17);
     ASSERT_EQ(RID_SUCCESS, status);
@@ -406,7 +406,7 @@ TEST test_auth_set_and_get_signature_two_pages(void) {
     int status = rid_auth_set_signature(&auth, signature, 40);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(40, rid_auth_get_length(&auth));
-    ASSERT_EQ(2, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(2, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 40);
     ASSERT_EQ(RID_SUCCESS, status);
@@ -429,7 +429,7 @@ TEST test_auth_set_and_get_signature_max_size(void) {
     int status = rid_auth_set_signature(&auth, signature, 255);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(255, rid_auth_get_length(&auth));
-    ASSERT_EQ(12, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(12, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 255);
     ASSERT_EQ(RID_SUCCESS, status);
@@ -488,7 +488,7 @@ TEST test_auth_set_signature_empty(void) {
     int status = rid_auth_set_signature(&auth, NULL, 0);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(0, rid_auth_get_length(&auth));
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
     ASSERT_MEM_EQ(empty_data, auth.page_0.auth_data, sizeof(empty_data));
     for (i = 0; i < RID_AUTH_MAX_PAGE_INDEX; ++i) {
         ASSERT_MEM_EQ(&empty_page, &auth.page_x[i], sizeof(empty_page));
@@ -501,7 +501,7 @@ TEST test_auth_set_signature_empty(void) {
     status = rid_auth_set_signature(&auth, signature, 0);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(0, rid_auth_get_length(&auth));
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
     ASSERT_MEM_EQ(empty_data, auth.page_0.auth_data, sizeof(empty_data));
 
     PASS();
@@ -558,10 +558,10 @@ TEST test_auth_set_signature_clears_lingering_data(void) {
     memset(short_signature, 0xBB, sizeof(short_signature));
 
     ASSERT_EQ(RID_SUCCESS, rid_auth_set_signature(&auth, long_signature, sizeof(long_signature)));
-    ASSERT_EQ(3, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(3, rid_auth_page_count(&auth));
 
     ASSERT_EQ(RID_SUCCESS, rid_auth_set_signature(&auth, short_signature, sizeof(short_signature)));
-    ASSERT_EQ(1, rid_auth_get_page_count(&auth));
+    ASSERT_EQ(1, rid_auth_page_count(&auth));
     for (i = 0; i < RID_AUTH_MAX_PAGE_INDEX; ++i) {
         ASSERT_MEM_EQ(&empty_page, &auth.page_x[i], sizeof(empty_page));
     }
@@ -909,7 +909,7 @@ SUITE(auth_suite) {
     RUN_TEST(test_auth_validate_wrong_page_number);
     RUN_TEST(test_auth_validate_length_exceeds_capacity);
     RUN_TEST(test_auth_validate_page_x_message_type);
-    RUN_TEST(test_auth_get_page_count);
+    RUN_TEST(test_auth_page_count);
     RUN_TEST(test_auth_set_and_get_type);
     RUN_TEST(test_auth_set_type_out_of_range);
     RUN_TEST(test_auth_set_type_null_pointer);

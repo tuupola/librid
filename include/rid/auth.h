@@ -221,7 +221,19 @@ int rid_auth_validate(const rid_auth_t *auth);
  *
  * @return The page count (1-16), or 0 if auth is NULL.
  */
-uint8_t rid_auth_get_page_count(const rid_auth_t *auth);
+uint8_t rid_auth_page_count(const rid_auth_t *auth);
+
+/**
+ * @brief Get the number of pages used.
+ *
+ * @deprecated Use rid_auth_page_count() instead.
+ *
+ * @param auth Pointer to the authentication data container.
+ *
+ * @return The page count (1-16), or 0 if auth is NULL.
+ */
+uint8_t rid_auth_get_page_count(const rid_auth_t *auth)
+    __attribute__((__deprecated__("use rid_auth_page_count()")));
 
 /**
  * @brief Set the authentication type.

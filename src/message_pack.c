@@ -236,7 +236,7 @@ int rid_message_pack_set_auth(rid_message_pack_t *pack, const rid_auth_t *auth) 
         }
     }
 
-    uint8_t page_count = rid_auth_get_page_count(auth);
+    uint8_t page_count = rid_auth_page_count(auth);
 
     if (pack->message_count + page_count > RID_MESSAGE_PACK_MAX_MESSAGES) {
         return RID_ERROR_OUT_OF_RANGE;

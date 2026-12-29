@@ -521,7 +521,7 @@ TEST test_get_auth_multiple_pages(void) {
     int status = rid_message_pack_set_auth(&pack, &auth);
     ASSERT_EQ(RID_SUCCESS, status);
 
-    uint8_t page_count = rid_auth_get_page_count(&auth);
+    uint8_t page_count = rid_auth_page_count(&auth);
     ASSERT_EQ(4, page_count);
     ASSERT_EQ(4, rid_message_pack_message_count(&pack));
 
@@ -1340,7 +1340,7 @@ TEST test_message_pack_sort_with_auth(void) {
     rid_message_pack_set_auth(&pack, &auth);
     rid_message_pack_add_message(&pack, &basic_id);
 
-    uint8_t page_count = rid_auth_get_page_count(&auth);
+    uint8_t page_count = rid_auth_page_count(&auth);
     ASSERT_EQ(4, page_count);
     ASSERT_EQ(7, rid_message_pack_message_count(&pack));
 

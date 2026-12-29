@@ -98,14 +98,14 @@ int main(void) {
     printf("Auth type:  %d\n", rid_auth_get_type(&auth));
     printf("Timestamp:  %u\n", rid_auth_get_timestamp(&auth));
     printf("Length:     %d bytes\n\n", rid_auth_get_length(&auth));
-    printf("Page count: %d\n", rid_auth_get_page_count(&auth));
+    printf("Page count: %d\n", rid_auth_page_count(&auth));
 
     printf("Signature:\n");
     hexdump(signature, sizeof(signature));
     hexstring(signature, sizeof(signature));
 
     printf("\nAuth pages:\n");
-    uint8_t page_count = rid_auth_get_page_count(&auth);
+    uint8_t page_count = rid_auth_page_count(&auth);
     for (uint8_t i = 0; i < page_count; i++) {
         printf("Page %d:\n", i);
         if (i == 0) {

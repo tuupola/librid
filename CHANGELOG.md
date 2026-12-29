@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file, in reverse
 chronological order by release.
 
+## [0.8.0-dev](https://github.com/tuupola/librid/compare/0.7.0...master) - unreleased
+
+### Changed
+
+- `rid_auth_get_page_count()` was renamed to `rid_auth_page_count()`. ([#126](https://github.com/tuupola/librid/commit/xxxxxxx))
+
 ## [0.7.0](https://github.com/tuupola/librid/compare/0.6.0...0.7.0) - 2026-12-09
 
 ### Added

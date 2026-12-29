@@ -97,12 +97,16 @@ int rid_auth_validate(const rid_auth_t *auth) {
     return RID_SUCCESS;
 }
 
-uint8_t rid_auth_get_page_count(const rid_auth_t *auth) {
+uint8_t rid_auth_page_count(const rid_auth_t *auth) {
     if (NULL == auth) {
         return 0;
     }
 
     return rid_auth_page_0_get_last_page_index(&auth->page_0) + 1;
+}
+
+uint8_t rid_auth_get_page_count(const rid_auth_t *auth) {
+    return rid_auth_page_count(auth);
 }
 
 int rid_auth_set_type(rid_auth_t *auth, rid_auth_type_t type) {
@@ -418,7 +422,7 @@ int rid_auth_to_json(const rid_auth_t *auth, char *buffer, size_t buffer_size, s
     rid_json_key(&json, "auth_type");
     rid_json_uint(&json, type);
     rid_json_key(&json, "page_count");
-    rid_json_uint(&json, rid_auth_get_page_count(auth));
+    rid_json_uint(&json, rid_auth_page_count(auth));
     rid_json_key(&json, "timestamp");
     rid_json_uint(&json, rid_auth_get_timestamp(auth));
     rid_json_key(&json, "length");
