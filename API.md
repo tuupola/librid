@@ -2216,7 +2216,7 @@ float rid_location_get_geodetic_altitude (
 ```
 
 
-This is the GNSS height above or below the WGS-84 reference ellipsoid. In layman's terms, this is the height you get from you GPS.
+This is the GNSS height above the WGS-84 reference ellipsoid (HAE).
 
 
 
@@ -2683,9 +2683,9 @@ int rid_location_set_geodetic_altitude (
 ```
 
 
-Encodes the value per ASTM F3411-22a Table 7 with 0.5 m resolution. Pass RID\_GEODETIC\_ALTITUDE\_INVALID to mark the altitude as unknown.
+Stores the altitude with 0.5 m resolution. Minimum value is -1000 and maximum 31767.
 
-This is the GNSS height above or below the WGS-84 reference ellipsoid. In layman's terms, this is the height you get from you GPS.
+This is the GNSS height above the WGS-84 reference ellipsoid (HAE). Use the native HAE data from your GNSS. For example the `height` field from the UBX-NAV-POSLLH message. If using NMEA GGA messages HAE = MSL altitude + geoidal separation.
 
 
 
@@ -2693,7 +2693,7 @@ This is the GNSS height above or below the WGS-84 reference ellipsoid. In layman
 
 
 * `location` Pointer to the Location message structure. 
-* `altitude_m` Geodetic altitude in meters (-1000 to 31767), or RID\_GEODETIC\_ALTITUDE\_INVALID for unknown.
+* `altitude_m` Altitude in meters or `RID_GEODETIC_ALTITUDE_INVALID` for unknown.
 
 
 **Return value:**
@@ -4942,12 +4942,12 @@ Example usage:
 |  uint32\_t | [**rid\_system\_get\_unixtime**](#function-rid_system_get_unixtime) (const [**rid\_system\_t**](#struct-rid_system_t) \*system) <br>_Get the timestamp as Unix timestamp._ |
 |  int | [**rid\_system\_has\_operator\_coordinates**](#function-rid_system_has_operator_coordinates) (const [**rid\_system\_t**](#struct-rid_system_t) \*system) <br>_Check if a System message has operator coordinates._ |
 |  int | [**rid\_system\_init**](#function-rid_system_init) ([**rid\_system\_t**](#struct-rid_system_t) \*system) <br>_Initialize a System message with default values._ |
-|  int | [**rid\_system\_set\_area\_ceiling**](#function-rid_system_set_area_ceiling) ([**rid\_system\_t**](#struct-rid_system_t) \*system, float altitude) <br>_Set the area ceiling for a System message._ |
+|  int | [**rid\_system\_set\_area\_ceiling**](#function-rid_system_set_area_ceiling) ([**rid\_system\_t**](#struct-rid_system_t) \*system, float altitude\_m) <br>_Set the area ceiling for a System message._ |
 |  int | [**rid\_system\_set\_area\_count**](#function-rid_system_set_area_count) ([**rid\_system\_t**](#struct-rid_system_t) \*system, uint16\_t count) <br>_Set the area count for a System message._ |
-|  int | [**rid\_system\_set\_area\_floor**](#function-rid_system_set_area_floor) ([**rid\_system\_t**](#struct-rid_system_t) \*system, float altitude) <br>_Set the area floor for a System message._ |
+|  int | [**rid\_system\_set\_area\_floor**](#function-rid_system_set_area_floor) ([**rid\_system\_t**](#struct-rid_system_t) \*system, float altitude\_m) <br>_Set the area floor for a System message._ |
 |  int | [**rid\_system\_set\_area\_radius**](#function-rid_system_set_area_radius) ([**rid\_system\_t**](#struct-rid_system_t) \*system, uint16\_t meters) <br>_Set the area radius for a System message._ |
 |  int | [**rid\_system\_set\_classification\_type**](#function-rid_system_set_classification_type) ([**rid\_system\_t**](#struct-rid_system_t) \*system, [**rid\_classification\_type\_t**](#enum-rid_classification_type_t) type) <br>_Set the classification type for a System message._ |
-|  int | [**rid\_system\_set\_operator\_altitude**](#function-rid_system_set_operator_altitude) ([**rid\_system\_t**](#struct-rid_system_t) \*system, float altitude) <br>_Set the operator altitude for a System message._ |
+|  int | [**rid\_system\_set\_operator\_altitude**](#function-rid_system_set_operator_altitude) ([**rid\_system\_t**](#struct-rid_system_t) \*system, float altitude\_m) <br>_Set the operator altitude for a System message._ |
 |  int | [**rid\_system\_set\_operator\_coordinates**](#function-rid_system_set_operator_coordinates) ([**rid\_system\_t**](#struct-rid_system_t) \*system, double latitude, double longitude) <br>_Set the operator latitude and longitude for a System message._ |
 |  int | [**rid\_system\_set\_operator\_location\_type**](#function-rid_system_set_operator_location_type) ([**rid\_system\_t**](#struct-rid_system_t) \*system, [**rid\_operator\_location\_type\_t**](#enum-rid_operator_location_type_t) type) <br>_Set the operator location type for a System message._ |
 |  int | [**rid\_system\_set\_timestamp**](#function-rid_system_set_timestamp) ([**rid\_system\_t**](#struct-rid_system_t) \*system, uint32\_t timestamp) <br>_Set the timestamp for a System message._ |
@@ -5123,6 +5123,10 @@ float rid_system_get_area_ceiling (
 ```
 
 
+This is a WGS-84 height above ellipsoid (HAE). It uses the same reference as geodetic altitude.
+
+
+
 **Parameters:**
 
 
@@ -5159,6 +5163,10 @@ float rid_system_get_area_floor (
     const rid_system_t *system
 ) 
 ```
+
+
+This is a WGS-84 height above ellipsoid (HAE). It uses the same reference as geodetic altitude.
+
 
 
 **Parameters:**
@@ -5218,7 +5226,7 @@ float rid_system_get_operator_altitude (
 ```
 
 
-Decodes altitude from encoded uint16\_t value per ASTM F3411-22a.
+This is the GNSS height above the WGS-84 reference ellipsoid (HAE).
 
 
 
@@ -5436,16 +5444,22 @@ _Set the area ceiling for a System message._
 ```c
 int rid_system_set_area_ceiling (
     rid_system_t *system,
-    float altitude
+    float altitude_m
 ) 
 ```
+
+
+Stores the area ceiling with 0.5 m resolution. Minimum value is -1000 and maximum 31767.
+
+This is a WGS-84 height above ellipsoid (HAE). It uses the same reference as geodetic altitude.
+
 
 
 **Parameters:**
 
 
 * `system` Pointer to the System message structure. 
-* `altitude` The ceiling altitude in meters (-1000 to 31767). Use RID\_AREA\_CEILING\_INVALID for invalid/unknown.
+* `altitude_m` Ceiling altitude in meters or `RID_AREA_CEILING_INVALID` for unknown.
 
 
 **Return value:**
@@ -5453,7 +5467,7 @@ int rid_system_set_area_ceiling (
 
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if system is NULL. 
-* `RID_ERROR_OUT_OF_RANGE` if altitude is outside valid range.
+* `RID_ERROR_OUT_OF_RANGE` if altitude\_m is outside valid range.
 ### function `rid_system_set_area_count`
 
 _Set the area count for a System message._
@@ -5483,16 +5497,22 @@ _Set the area floor for a System message._
 ```c
 int rid_system_set_area_floor (
     rid_system_t *system,
-    float altitude
+    float altitude_m
 ) 
 ```
+
+
+Stores the area floor with 0.5 m resolution. Minimum value is -1000 and maximum 31767.
+
+This is a WGS-84 height above ellipsoid (HAE). It uses the same reference as geodetic altitude.
+
 
 
 **Parameters:**
 
 
 * `system` Pointer to the System message structure. 
-* `altitude` The floor altitude in meters (-1000 to 31767). Use RID\_AREA\_FLOOR\_INVALID for invalid/unknown.
+* `altitude_m` The floor altitude in meters or `RID_AREA_FLOOR_INVALID` for unknown.
 
 
 **Return value:**
@@ -5500,7 +5520,7 @@ int rid_system_set_area_floor (
 
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if system is NULL. 
-* `RID_ERROR_OUT_OF_RANGE` if altitude is outside valid range.
+* `RID_ERROR_OUT_OF_RANGE` if altitude\_m is outside valid range.
 ### function `rid_system_set_area_radius`
 
 _Set the area radius for a System message._
@@ -5554,12 +5574,14 @@ _Set the operator altitude for a System message._
 ```c
 int rid_system_set_operator_altitude (
     rid_system_t *system,
-    float altitude
+    float altitude_m
 ) 
 ```
 
 
-Encodes altitude in meters per ASTM F3411-22a ((value + 1000) / 0.5).
+Stores the altitude with 0.5 m resolution. Minimum value is -1000 and maximum 31767.
+
+This is the GNSS height above the WGS-84 reference ellipsoid (HAE). Use the native HAE data from your GNSS. For example the `height` field from the UBX-NAV-POSLLH message. If using NMEA GGA messages HAE = MSL altitude + geoidal separation.
 
 
 
@@ -5567,7 +5589,7 @@ Encodes altitude in meters per ASTM F3411-22a ((value + 1000) / 0.5).
 
 
 * `system` Pointer to the System message structure. 
-* `altitude` Altitude in meters (-1000.0 to 31767.0). Use RID\_OPERATOR\_ALTITUDE\_INVALID for invalid/unknown.
+* `altitude_m` Altitude in meters or `RID_OPERATOR_ALTITUDE_INVALID` for unknown.
 
 
 **Return value:**
@@ -5575,7 +5597,7 @@ Encodes altitude in meters per ASTM F3411-22a ((value + 1000) / 0.5).
 
 * `RID_SUCCESS` on success. 
 * `RID_ERROR_NULL_POINTER` if system is NULL. 
-* `RID_ERROR_OUT_OF_RANGE` if altitude is outside valid range.
+* `RID_ERROR_OUT_OF_RANGE` if altitude\_m is outside valid range.
 ### function `rid_system_set_operator_coordinates`
 
 _Set the operator latitude and longitude for a System message._
@@ -6178,9 +6200,9 @@ _Library version information._
 | Type | Name |
 | ---: | :--- |
 | define  | [**RID\_VERSION\_MAJOR**](#define-rid_version_major)  0<br> |
-| define  | [**RID\_VERSION\_MINOR**](#define-rid_version_minor)  7<br> |
+| define  | [**RID\_VERSION\_MINOR**](#define-rid_version_minor)  8<br> |
 | define  | [**RID\_VERSION\_PATCH**](#define-rid_version_patch)  0<br> |
-| define  | [**RID\_VERSION\_STRING**](#define-rid_version_string)  "0.7.0"<br> |
+| define  | [**RID\_VERSION\_STRING**](#define-rid_version_string)  "0.8.0-dev"<br> |
 
 
 ## Functions Documentation
@@ -6210,7 +6232,7 @@ Version string in "major.minor.patch" format.
 ### define `RID_VERSION_MINOR`
 
 ```c
-#define RID_VERSION_MINOR 7
+#define RID_VERSION_MINOR 8
 ```
 
 ### define `RID_VERSION_PATCH`
@@ -6222,7 +6244,7 @@ Version string in "major.minor.patch" format.
 ### define `RID_VERSION_STRING`
 
 ```c
-#define RID_VERSION_STRING "0.7.0"
+#define RID_VERSION_STRING "0.8.0-dev"
 ```
 
 
