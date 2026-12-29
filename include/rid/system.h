@@ -324,14 +324,14 @@ int rid_system_set_operator_coordinates(rid_system_t *system, double latitude, d
  * geoidal separation.
  *
  * @param system Pointer to the System message structure.
- * @param altitude Altitude in meters or `RID_OPERATOR_ALTITUDE_INVALID` for
+ * @param altitude_m Altitude in meters or `RID_OPERATOR_ALTITUDE_INVALID` for
  *        unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if system is NULL.
- * @retval RID_ERROR_OUT_OF_RANGE if altitude is outside valid range.
+ * @retval RID_ERROR_OUT_OF_RANGE if altitude_m is outside valid range.
  */
-int rid_system_set_operator_altitude(rid_system_t *system, float altitude);
+int rid_system_set_operator_altitude(rid_system_t *system, float altitude_m);
 
 /**
  * @brief Get the operator altitude from a System message.
@@ -396,14 +396,14 @@ uint16_t rid_system_get_area_radius(const rid_system_t *system);
  * as geodetic altitude.
  *
  * @param system Pointer to the System message structure.
- * @param altitude Ceiling altitude in meters or `RID_AREA_CEILING_INVALID`
+ * @param altitude_m Ceiling altitude in meters or `RID_AREA_CEILING_INVALID`
  *        for unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if system is NULL.
- * @retval RID_ERROR_OUT_OF_RANGE if altitude is outside valid range.
+ * @retval RID_ERROR_OUT_OF_RANGE if altitude_m is outside valid range.
  */
-int rid_system_set_area_ceiling(rid_system_t *system, float altitude);
+int rid_system_set_area_ceiling(rid_system_t *system, float altitude_m);
 
 /**
  * @brief Get the area ceiling from a System message.
@@ -428,14 +428,14 @@ float rid_system_get_area_ceiling(const rid_system_t *system);
  * as geodetic altitude.
  *
  * @param system Pointer to the System message structure.
- * @param altitude The floor altitude in meters or `RID_AREA_FLOOR_INVALID`
+ * @param altitude_m The floor altitude in meters or `RID_AREA_FLOOR_INVALID`
  *        for unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if system is NULL.
- * @retval RID_ERROR_OUT_OF_RANGE if altitude is outside valid range.
+ * @retval RID_ERROR_OUT_OF_RANGE if altitude_m is outside valid range.
  */
-int rid_system_set_area_floor(rid_system_t *system, float altitude);
+int rid_system_set_area_floor(rid_system_t *system, float altitude_m);
 
 /**
  * @brief Get the area floor from a System message.

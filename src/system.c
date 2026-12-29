@@ -231,13 +231,13 @@ int rid_system_set_operator_coordinates(rid_system_t *system, double latitude, d
     return RID_SUCCESS;
 }
 
-int rid_system_set_operator_altitude(rid_system_t *system, float altitude) {
+int rid_system_set_operator_altitude(rid_system_t *system, float altitude_m) {
     if (system == NULL) {
         return RID_ERROR_NULL_POINTER;
     }
 
     /* Invalid or unknown altitude */
-    if (altitude == RID_OPERATOR_ALTITUDE_INVALID) {
+    if (altitude_m == RID_OPERATOR_ALTITUDE_INVALID) {
         system->operator_altitude = RID_OPERATOR_ALTITUDE_INVALID_ENCODED;
         return RID_SUCCESS;
     }
@@ -249,12 +249,12 @@ int rid_system_set_operator_altitude(rid_system_t *system, float altitude) {
      * Invalid or unknown: -1000
      */
 
-    if (altitude < -1000.0f || altitude > 31767.0f) {
+    if (altitude_m < -1000.0f || altitude_m > 31767.0f) {
         return RID_ERROR_OUT_OF_RANGE;
     }
 
     /* Encode with rounding */
-    system->operator_altitude = (uint16_t)(((altitude + 1000.0f) / 0.5f) + 0.5f);
+    system->operator_altitude = (uint16_t)(((altitude_m + 1000.0f) / 0.5f) + 0.5f);
 
     return RID_SUCCESS;
 }
@@ -309,28 +309,28 @@ uint16_t rid_system_get_area_radius(const rid_system_t *system) {
     return (uint16_t)system->area_radius * 10;
 }
 
-int rid_system_set_area_ceiling(rid_system_t *system, float altitude) {
+int rid_system_set_area_ceiling(rid_system_t *system, float altitude_m) {
     if (system == NULL) {
         return RID_ERROR_NULL_POINTER;
     }
 
     /* Invalid or unknown altitude */
-    if (altitude == RID_AREA_CEILING_INVALID) {
+    if (altitude_m == RID_AREA_CEILING_INVALID) {
         system->area_ceiling = RID_AREA_CEILING_INVALID_ENCODED;
         return RID_SUCCESS;
     }
 
     /* ASTM F3411-22 Table 11
      * WGS-84 HAE
-     * (altitude + 1000m) / 0.5
+     * (altitude_m + 1000m) / 0.5
      * -1000 to 31767 meters
      */
 
-    if (altitude < RID_AREA_CEILING_MIN || altitude > RID_AREA_CEILING_MAX) {
+    if (altitude_m < RID_AREA_CEILING_MIN || altitude_m > RID_AREA_CEILING_MAX) {
         return RID_ERROR_OUT_OF_RANGE;
     }
 
-    system->area_ceiling = (uint16_t)(((altitude + 1000.0f) / 0.5f) + 0.5f);
+    system->area_ceiling = (uint16_t)(((altitude_m + 1000.0f) / 0.5f) + 0.5f);
 
     return RID_SUCCESS;
 }
@@ -342,28 +342,28 @@ float rid_system_get_area_ceiling(const rid_system_t *system) {
     return ((float)system->area_ceiling * 0.5f) - 1000.0f;
 }
 
-int rid_system_set_area_floor(rid_system_t *system, float altitude) {
+int rid_system_set_area_floor(rid_system_t *system, float altitude_m) {
     if (system == NULL) {
         return RID_ERROR_NULL_POINTER;
     }
 
     /* Invalid or unknown altitude */
-    if (altitude == RID_AREA_FLOOR_INVALID) {
+    if (altitude_m == RID_AREA_FLOOR_INVALID) {
         system->area_floor = RID_AREA_FLOOR_INVALID_ENCODED;
         return RID_SUCCESS;
     }
 
     /* ASTM F3411-22 Table 11
      * WGS-84 HAE
-     * (altitude + 1000) / 0.5
+     * (altitude_m + 1000) / 0.5
      * -1000 to 31767 meters
      */
 
-    if (altitude < RID_AREA_FLOOR_MIN || altitude > RID_AREA_FLOOR_MAX) {
+    if (altitude_m < RID_AREA_FLOOR_MIN || altitude_m > RID_AREA_FLOOR_MAX) {
         return RID_ERROR_OUT_OF_RANGE;
     }
 
-    system->area_floor = (uint16_t)(((altitude + 1000.0f) / 0.5f) + 0.5f);
+    system->area_floor = (uint16_t)(((altitude_m + 1000.0f) / 0.5f) + 0.5f);
 
     return RID_SUCCESS;
 }
