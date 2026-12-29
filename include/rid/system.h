@@ -315,10 +315,17 @@ int rid_system_set_operator_coordinates(rid_system_t *system, double latitude, d
 /**
  * @brief Set the operator altitude for a System message.
  *
- * Encodes altitude in meters per ASTM F3411-22a ((value + 1000) / 0.5).
+ * Stores the altitude with 0.5 m resolution. Minimum value is -1000 and
+ * maximum 31767.
+ *
+ * This is the GNSS height above the WGS-84 reference ellipsoid (HAE).
+ * Use the native HAE data from your GNSS. For example the `height` field from
+ * the UBX-NAV-POSLLH message. If using NMEA GGA messages HAE = MSL altitude +
+ * geoidal separation.
  *
  * @param system Pointer to the System message structure.
- * @param altitude Altitude in meters (-1000.0 to 31767.0). Use RID_OPERATOR_ALTITUDE_INVALID for invalid/unknown.
+ * @param altitude Altitude in meters or `RID_OPERATOR_ALTITUDE_INVALID` for
+ *        unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if system is NULL.
@@ -329,7 +336,7 @@ int rid_system_set_operator_altitude(rid_system_t *system, float altitude);
 /**
  * @brief Get the operator altitude from a System message.
  *
- * Decodes altitude from encoded uint16_t value per ASTM F3411-22a.
+ * This is the GNSS height above the WGS-84 reference ellipsoid (HAE).
  *
  * @param system Pointer to the System message structure.
  *
@@ -382,9 +389,15 @@ uint16_t rid_system_get_area_radius(const rid_system_t *system);
 /**
  * @brief Set the area ceiling for a System message.
  *
+ * Stores the area ceiling with 0.5 m resolution. Minimum value is -1000 and
+ * maximum 31767.
+ *
+ * This is a WGS-84 height above ellipsoid (HAE). It uses the same reference
+ * as geodetic altitude.
+ *
  * @param system Pointer to the System message structure.
- * @param altitude The ceiling altitude in meters (-1000 to 31767).
- *        Use RID_AREA_CEILING_INVALID for invalid/unknown.
+ * @param altitude Ceiling altitude in meters or `RID_AREA_CEILING_INVALID`
+ *        for unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if system is NULL.
@@ -394,6 +407,9 @@ int rid_system_set_area_ceiling(rid_system_t *system, float altitude);
 
 /**
  * @brief Get the area ceiling from a System message.
+ *
+ * This is a WGS-84 height above ellipsoid (HAE). It uses the same reference
+ * as geodetic altitude.
  *
  * @param system Pointer to the System message structure.
  *
@@ -405,9 +421,15 @@ float rid_system_get_area_ceiling(const rid_system_t *system);
 /**
  * @brief Set the area floor for a System message.
  *
+ * Stores the area floor with 0.5 m resolution. Minimum value is -1000 and
+ * maximum 31767.
+ *
+ * This is a WGS-84 height above ellipsoid (HAE). It uses the same reference
+ * as geodetic altitude.
+ *
  * @param system Pointer to the System message structure.
- * @param altitude The floor altitude in meters (-1000 to 31767).
- *        Use RID_AREA_FLOOR_INVALID for invalid/unknown.
+ * @param altitude The floor altitude in meters or `RID_AREA_FLOOR_INVALID`
+ *        for unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if system is NULL.
@@ -417,6 +439,9 @@ int rid_system_set_area_floor(rid_system_t *system, float altitude);
 
 /**
  * @brief Get the area floor from a System message.
+ *
+ * This is a WGS-84 height above ellipsoid (HAE). It uses the same reference
+ * as geodetic altitude.
  *
  * @param system Pointer to the System message structure.
  *

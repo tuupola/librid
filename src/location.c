@@ -421,6 +421,7 @@ int rid_location_set_geodetic_altitude(rid_location_t *location, float altitude_
     }
 
     /* ASTM F3411-22 Table 7
+     * WGS-84 HAE
      * Encoded = (value + 1000) / 0.5
      * -1000 to 31767 meters
      * Invalid or unknown: -1000

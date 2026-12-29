@@ -243,6 +243,7 @@ int rid_system_set_operator_altitude(rid_system_t *system, float altitude) {
     }
 
     /* ASTM F3411-22 Table 11
+     * WGS-84 HAE
      * Encoded = (value + 1000) / 0.5
      * -1000 to 31767 meters
      * Invalid or unknown: -1000
@@ -353,6 +354,7 @@ int rid_system_set_area_floor(rid_system_t *system, float altitude) {
     }
 
     /* ASTM F3411-22 Table 11
+     * WGS-84 HAE
      * (altitude + 1000) / 0.5
      * -1000 to 31767 meters
      */

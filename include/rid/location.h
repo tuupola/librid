@@ -539,15 +539,17 @@ float rid_location_get_pressure_altitude(const rid_location_t *location);
 /**
  * @brief Set the geodetic altitude for a Location message.
  *
- * Encodes the value per ASTM F3411-22a Table 7 with 0.5 m resolution.
- * Pass RID_GEODETIC_ALTITUDE_INVALID to mark the altitude as unknown.
+ * Stores the altitude with 0.5 m resolution. Minimum value is -1000 and
+ * maximum 31767.
  *
- * This is the GNSS height above or below the WGS-84 reference ellipsoid.
- * In layman's terms, this is the height you get from you GPS.
+ * This is the GNSS height above the WGS-84 reference ellipsoid (HAE).
+ * Use the native HAE data from your GNSS. For example the `height` field from
+ * the UBX-NAV-POSLLH message. If using NMEA GGA messages HAE = MSL altitude +
+ * geoidal separation.
  *
  * @param location Pointer to the Location message structure.
- * @param altitude_m Geodetic altitude in meters (-1000 to 31767),
- *                   or RID_GEODETIC_ALTITUDE_INVALID for unknown.
+ * @param altitude_m Altitude in meters or `RID_GEODETIC_ALTITUDE_INVALID`
+ *        for unknown.
  *
  * @retval RID_SUCCESS on success.
  * @retval RID_ERROR_NULL_POINTER if location is NULL.
@@ -558,8 +560,7 @@ int rid_location_set_geodetic_altitude(rid_location_t *location, float altitude_
 /**
  * @brief Get the geodetic altitude from a Location message.
  *
- * This is the GNSS height above or below the WGS-84 reference ellipsoid.
- * In layman's terms, this is the height you get from you GPS.
+ * This is the GNSS height above the WGS-84 reference ellipsoid (HAE).
  *
  * @param location Pointer to the Location message structure.
  *
