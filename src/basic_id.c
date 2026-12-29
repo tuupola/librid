@@ -277,6 +277,26 @@ int rid_basic_id_encode(
     return RID_SUCCESS;
 }
 
+int rid_basic_id_decode(
+    const uint8_t *buffer, size_t buffer_size, rid_basic_id_t *message
+) {
+    if (message == NULL || buffer == NULL) {
+        return RID_ERROR_NULL_POINTER;
+    }
+
+    if (buffer_size < RID_MESSAGE_SIZE) {
+        return RID_ERROR_BUFFER_TOO_SMALL;
+    }
+
+    if ((buffer[0] >> 4) != RID_MESSAGE_TYPE_BASIC_ID) {
+        return RID_ERROR_UNKNOWN_MESSAGE_TYPE;
+    }
+
+    memcpy(message, buffer, RID_MESSAGE_SIZE);
+
+    return RID_SUCCESS;
+}
+
 int rid_basic_id_to_json(const rid_basic_id_t *message, char *buffer, size_t buffer_size, size_t *needed_size) {
     rid_json_t json;
     rid_basic_id_type_t type;

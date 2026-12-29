@@ -247,6 +247,24 @@ int rid_basic_id_encode(
 );
 
 /**
+ * @brief Decode a Basic ID message from its wire format.
+ *
+ * Requires at least RID_MESSAGE_SIZE bytes. Extra bytes are ignored.
+ * Checks the message type before writing. Failure leaves message unchanged.
+ * Does not validate the decoded message.
+ *
+ * @param buffer Input buffer holding the wire format bytes.
+ * @param buffer_size Size of buffer in bytes.
+ * @param message Pointer to the Basic ID message that receives the decoded data.
+ *
+ * @retval RID_SUCCESS on success.
+ * @retval RID_ERROR_NULL_POINTER if message or buffer is NULL.
+ * @retval RID_ERROR_BUFFER_TOO_SMALL if buffer_size is less than RID_MESSAGE_SIZE.
+ * @retval RID_ERROR_UNKNOWN_MESSAGE_TYPE if the message type is not BASIC_ID.
+ */
+int rid_basic_id_decode(const uint8_t *buffer, size_t buffer_size, rid_basic_id_t *message);
+
+/**
  * @brief Format a Basic ID message as a JSON string.
  *
  * @param message Pointer to the Basic ID message structure.
