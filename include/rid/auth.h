@@ -345,7 +345,19 @@ int rid_auth_set_signature(rid_auth_t *auth, const uint8_t *signature, size_t si
  *
  * @return The total signature length in bytes, or 0 if auth is NULL.
  */
-uint8_t rid_auth_get_length(const rid_auth_t *auth);
+uint8_t rid_auth_length(const rid_auth_t *auth);
+
+/**
+ * @brief Get the total signature length in bytes.
+ *
+ * @deprecated Use rid_auth_length() instead.
+ *
+ * @param auth Pointer to the authentication data container.
+ *
+ * @return The total signature length in bytes, or 0 if auth is NULL.
+ */
+uint8_t rid_auth_get_length(const rid_auth_t *auth)
+    __attribute__((__deprecated__("use rid_auth_length()")));
 
 /**
  * @brief Get the signature data.

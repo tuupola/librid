@@ -8,6 +8,7 @@ chronological order by release.
 ### Changed
 
 - `rid_auth_get_page_count()` was renamed to `rid_auth_page_count()`. ([#126](https://github.com/tuupola/librid/commit/xxxxxxx))
+- `rid_auth_get_length()` was renamed to `rid_auth_length()`. ([#127](https://github.com/tuupola/librid/commit/xxxxxxx))
 
 ## [0.7.0](https://github.com/tuupola/librid/compare/0.6.0...0.7.0) - 2026-12-09
 

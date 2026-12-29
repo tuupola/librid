@@ -97,7 +97,7 @@ int main(void) {
 
     printf("Auth type:  %d\n", rid_auth_get_type(&auth));
     printf("Timestamp:  %u\n", rid_auth_get_timestamp(&auth));
-    printf("Length:     %d bytes\n\n", rid_auth_get_length(&auth));
+    printf("Length:     %d bytes\n\n", rid_auth_length(&auth));
     printf("Page count: %d\n", rid_auth_page_count(&auth));
 
     printf("Signature:\n");

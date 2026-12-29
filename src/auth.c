@@ -232,12 +232,16 @@ int rid_auth_set_signature(rid_auth_t *auth, const uint8_t *signature, size_t si
     return RID_SUCCESS;
 }
 
-uint8_t rid_auth_get_length(const rid_auth_t *auth) {
+uint8_t rid_auth_length(const rid_auth_t *auth) {
     if (NULL == auth) {
         return 0;
     }
 
     return rid_auth_page_0_get_length(&auth->page_0);
+}
+
+uint8_t rid_auth_get_length(const rid_auth_t *auth) {
+    return rid_auth_length(auth);
 }
 
 int rid_auth_get_signature(const rid_auth_t *auth, uint8_t *buffer, size_t buffer_size) {
@@ -303,7 +307,7 @@ int rid_auth_verify(
         return RID_ERROR_NOT_IMPLEMENTED;
     }
 
-    uint8_t signature_length = rid_auth_get_length(auth);
+    uint8_t signature_length = rid_auth_length(auth);
     if (0 == signature_length) {
         return RID_ERROR_OUT_OF_RANGE;
     }
@@ -412,7 +416,7 @@ int rid_auth_to_json(const rid_auth_t *auth, char *buffer, size_t buffer_size, s
     }
 
     type = rid_auth_get_type(auth);
-    length = rid_auth_get_length(auth);
+    length = rid_auth_length(auth);
 
     rid_json_start(&json, buffer, buffer_size);
     rid_json_key(&json, "protocol_version");

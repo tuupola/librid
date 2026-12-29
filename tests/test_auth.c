@@ -359,7 +359,7 @@ TEST test_auth_set_and_get_signature_short(void) {
 
     int status = rid_auth_set_signature(&auth, signature, 10);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(10, rid_auth_get_length(&auth));
+    ASSERT_EQ(10, rid_auth_length(&auth));
     ASSERT_EQ(1, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 10);
@@ -382,7 +382,7 @@ TEST test_auth_set_and_get_signature_full_page_0(void) {
 
     int status = rid_auth_set_signature(&auth, signature, 17);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(17, rid_auth_get_length(&auth));
+    ASSERT_EQ(17, rid_auth_length(&auth));
     ASSERT_EQ(1, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 17);
@@ -405,7 +405,7 @@ TEST test_auth_set_and_get_signature_two_pages(void) {
 
     int status = rid_auth_set_signature(&auth, signature, 40);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(40, rid_auth_get_length(&auth));
+    ASSERT_EQ(40, rid_auth_length(&auth));
     ASSERT_EQ(2, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 40);
@@ -428,7 +428,7 @@ TEST test_auth_set_and_get_signature_max_size(void) {
 
     int status = rid_auth_set_signature(&auth, signature, 255);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(255, rid_auth_get_length(&auth));
+    ASSERT_EQ(255, rid_auth_length(&auth));
     ASSERT_EQ(12, rid_auth_page_count(&auth));
 
     status = rid_auth_get_signature(&auth, buffer, 255);
@@ -487,7 +487,7 @@ TEST test_auth_set_signature_empty(void) {
     /* Clear by setting NULL with zero length. */
     int status = rid_auth_set_signature(&auth, NULL, 0);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(0, rid_auth_get_length(&auth));
+    ASSERT_EQ(0, rid_auth_length(&auth));
     ASSERT_EQ(1, rid_auth_page_count(&auth));
     ASSERT_MEM_EQ(empty_data, auth.page_0.auth_data, sizeof(empty_data));
     for (i = 0; i < RID_AUTH_MAX_PAGE_INDEX; ++i) {
@@ -500,15 +500,15 @@ TEST test_auth_set_signature_empty(void) {
     /* Clear by setting signature with zero length. */
     status = rid_auth_set_signature(&auth, signature, 0);
     ASSERT_EQ(RID_SUCCESS, status);
-    ASSERT_EQ(0, rid_auth_get_length(&auth));
+    ASSERT_EQ(0, rid_auth_length(&auth));
     ASSERT_EQ(1, rid_auth_page_count(&auth));
     ASSERT_MEM_EQ(empty_data, auth.page_0.auth_data, sizeof(empty_data));
 
     PASS();
 }
 
-TEST test_auth_get_length_null_pointer(void) {
-    ASSERT_EQ(0, rid_auth_get_length(NULL));
+TEST test_auth_length_null_pointer(void) {
+    ASSERT_EQ(0, rid_auth_length(NULL));
 
     PASS();
 }
@@ -593,17 +593,17 @@ TEST test_auth_set_type_rejects_non_empty_signature(void) {
     }
     rid_auth_set_type(&auth, RID_AUTH_TYPE_UAS_ID_SIGNATURE);
     rid_auth_set_signature(&auth, signature, 40);
-    ASSERT_EQ(40, rid_auth_get_length(&auth));
+    ASSERT_EQ(40, rid_auth_length(&auth));
 
     int status = rid_auth_set_type(&auth, RID_AUTH_TYPE_NETWORK_REMOTE_ID);
     ASSERT_EQ(RID_ERROR_NON_EMPTY_SIGNATURE, status);
     ASSERT_EQ(RID_AUTH_TYPE_UAS_ID_SIGNATURE, rid_auth_get_type(&auth));
-    ASSERT_EQ(40, rid_auth_get_length(&auth));
+    ASSERT_EQ(40, rid_auth_length(&auth));
 
     status = rid_auth_set_type(&auth, RID_AUTH_TYPE_NONE);
     ASSERT_EQ(RID_ERROR_NON_EMPTY_SIGNATURE, status);
     ASSERT_EQ(RID_AUTH_TYPE_UAS_ID_SIGNATURE, rid_auth_get_type(&auth));
-    ASSERT_EQ(40, rid_auth_get_length(&auth));
+    ASSERT_EQ(40, rid_auth_length(&auth));
 
     rid_auth_set_signature(&auth, NULL, 0);
     status = rid_auth_set_type(&auth, RID_AUTH_TYPE_NETWORK_REMOTE_ID);
@@ -623,13 +623,13 @@ TEST test_auth_set_signature_rejects_non_empty(void) {
     status = rid_auth_set_signature(&auth, signature, sizeof(signature));
     ASSERT_EQ(RID_ERROR_NON_EMPTY_SIGNATURE, status);
     ASSERT_EQ(RID_AUTH_TYPE_NONE, rid_auth_get_type(&auth));
-    ASSERT_EQ(0, rid_auth_get_length(&auth));
+    ASSERT_EQ(0, rid_auth_length(&auth));
 
     rid_auth_set_type(&auth, RID_AUTH_TYPE_NETWORK_REMOTE_ID);
     status = rid_auth_set_signature(&auth, signature, sizeof(signature));
     ASSERT_EQ(RID_ERROR_NON_EMPTY_SIGNATURE, status);
     ASSERT_EQ(RID_AUTH_TYPE_NETWORK_REMOTE_ID, rid_auth_get_type(&auth));
-    ASSERT_EQ(0, rid_auth_get_length(&auth));
+    ASSERT_EQ(0, rid_auth_length(&auth));
 
     status = rid_auth_set_signature(&auth, NULL, 0);
     ASSERT_EQ(RID_SUCCESS, status);
@@ -929,7 +929,7 @@ SUITE(auth_suite) {
     RUN_TEST(test_auth_set_signature_null_pointer);
     RUN_TEST(test_auth_set_signature_too_large);
     RUN_TEST(test_auth_set_signature_empty);
-    RUN_TEST(test_auth_get_length_null_pointer);
+    RUN_TEST(test_auth_length_null_pointer);
     RUN_TEST(test_auth_get_signature_null_pointer);
     RUN_TEST(test_auth_get_signature_buffer_too_small);
     RUN_TEST(test_auth_set_signature_clears_lingering_data);

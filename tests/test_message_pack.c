@@ -494,7 +494,7 @@ TEST test_get_auth_single_page(void) {
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(RID_AUTH_TYPE_MESSAGE_SET_SIGNATURE, rid_auth_get_type(&result));
     ASSERT_EQ(1000, rid_auth_get_timestamp(&result));
-    ASSERT_EQ(17, rid_auth_get_length(&result));
+    ASSERT_EQ(17, rid_auth_length(&result));
 
     uint8_t retrieved[17];
     rid_auth_get_signature(&result, retrieved, sizeof(retrieved));
@@ -529,7 +529,7 @@ TEST test_get_auth_multiple_pages(void) {
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(RID_AUTH_TYPE_MESSAGE_SET_SIGNATURE, rid_auth_get_type(&result));
     ASSERT_EQ(2000, rid_auth_get_timestamp(&result));
-    ASSERT_EQ(64, rid_auth_get_length(&result));
+    ASSERT_EQ(64, rid_auth_length(&result));
 
     uint8_t retrieved[64];
     rid_auth_get_signature(&result, retrieved, sizeof(retrieved));
@@ -574,7 +574,7 @@ TEST test_get_auth_reversed_pages(void) {
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(RID_AUTH_TYPE_MESSAGE_SET_SIGNATURE, rid_auth_get_type(&result));
     ASSERT_EQ(2727, rid_auth_get_timestamp(&result));
-    ASSERT_EQ(64, rid_auth_get_length(&result));
+    ASSERT_EQ(64, rid_auth_length(&result));
 
     rid_auth_get_signature(&result, retrieved, sizeof(retrieved));
     ASSERT_EQ(0, memcmp(signature, retrieved, 64));
@@ -1372,7 +1372,7 @@ TEST test_message_pack_sort_with_auth(void) {
     status = rid_message_pack_get_auth(&pack, &result);
     ASSERT_EQ(RID_SUCCESS, status);
     ASSERT_EQ(3000, rid_auth_get_timestamp(&result));
-    ASSERT_EQ(64, rid_auth_get_length(&result));
+    ASSERT_EQ(64, rid_auth_length(&result));
 
     uint8_t retrieved[64];
     rid_auth_get_signature(&result, retrieved, sizeof(retrieved));

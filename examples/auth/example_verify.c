@@ -89,7 +89,7 @@ int main(int argc, char *argv[]) {
     printf("Auth type:  %d\n", rid_auth_get_type(&auth));
     printf("Timestamp:  %u\n", rid_auth_get_timestamp(&auth));
     printf("Page count: %d\n", rid_auth_page_count(&auth));
-    printf("Length:     %d bytes\n\n", rid_auth_get_length(&auth));
+    printf("Length:     %d bytes\n\n", rid_auth_length(&auth));
 
     /* Display signature for inspection */
     uint8_t signature[crypto_sign_BYTES];
