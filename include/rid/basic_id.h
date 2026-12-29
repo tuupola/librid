@@ -229,8 +229,11 @@ const char *rid_ua_type_to_string(rid_ua_type_t type);
 /**
  * @brief Encode a Basic ID message to its wire format.
  *
- * Writes the packed message to buffer and sets `encoded_length`.
+ * Writes the encoded message to given buffer and sets the `encoded_length`.
  * Does not validate the message.
+ *
+ * @note While you could currently just use `memcpy()`, this function
+ *       future proofs your code if the internal representation changes.
  *
  * @param message Pointer to the Basic ID message to encode.
  * @param buffer Output buffer for the wire format bytes.
@@ -249,12 +252,16 @@ int rid_basic_id_encode(
 /**
  * @brief Decode a Basic ID message from its wire format.
  *
- * Requires at least RID_MESSAGE_SIZE bytes. Extra bytes are ignored.
+ * Input must be at least `RID_MESSAGE_SIZE` bytes. Extra bytes are ignored.
  * Checks the message type before writing. Failure leaves message unchanged.
+ *
  * Does not validate the decoded message.
  *
+ * @note While you could currently just use `memcpy()`, this function
+ *       future proofs your code if the internal representation changes.
+ *
  * @param buffer Input buffer holding the wire format bytes.
- * @param buffer_size Size of buffer in bytes.
+ * @param buffer_size Size of `buffer` in bytes.
  * @param message Pointer to the Basic ID message that receives the decoded data.
  *
  * @retval RID_SUCCESS on success.
